@@ -94,6 +94,8 @@ RegisterNetEvent('ox_fuel:updateFuelCan', function(durability, netid, fuel)
 	local source = source
 	local item = ox_inventory:GetCurrentWeapon(source)
 
+	if not item or item.name ~= 'WEAPON_PETROLCAN' then return end
+
 	if item and durability > 0 then
 		durability = math.floor(item.metadata.durability - durability)
 		item.metadata.durability = durability
